@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+sqlalchemy>=2.0,<2.1
+alembic>=1.13
+pillow==13.0.0
+regex==2026.12.19
+python-multipart>=0.0.9
+pywin32>=306; sys_platform == "win32"
+python-dotenv>=1.0
+fonttools>=4.53
+zstandard>=0.23; sys_platform == "win32"

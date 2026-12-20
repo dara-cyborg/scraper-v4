@@ -1,0 +1,11 @@
+﻿{
+  "width_px": 384,
+  "min_font_px": 24,
+  "margin_px": 12,
+  "header_px": 30,
+  "author_px": 30,
+  "comment_px": 27,
+  "line_gap_px": 7,
+  "rule_gap_px": 9,
+  "threshold": 160
+}

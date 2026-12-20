@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment Hub</title><link rel="stylesheet" href="/hub.css">
+<script type="module" src="/hub.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 32 32"><path d="M6 5h20v16l-4-2-4 2-4-2-8 6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 11h10m-10 4h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h4"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="tray" viewBox="0 0 24 24"><path d="M3 13 7 4h10l4 9v7H3zM3 13h5l2 3h4l2-3h5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<section id="login" hidden>
+<form id="access"><span class="mark"><svg><use href="#logo"/></svg></span>
+<h1>Comment Hub</h1><p>Enter your local hub token to open the dashboard.</p>
+<label for="token">Hub token</label><input id="token" type="password" autocomplete="current-password" required placeholder="Paste your token">
+<button class="primary">Open dashboard &nbsp; →</button><p role="alert" id="loginError"></p>
+<small>Find <b>auth.token</b> in your hub data folder.</small></form>
+</section>
+<div id="dashboard" hidden>
+<header><div class="bar">
+<div class="brand"><span class="mark"><svg><use href="#logo"/></svg></span>Comment Hub</div>
+<div class="controls"><button id="alerts"><svg><use href="#bell"/></svg>Alerts <b id="count" hidden></b></button>
+<button id="settings"><svg><use href="#sliders"/></svg>Settings</button>
+<button class="pause" id="pause"><svg><use href="#pauseIcon"/></svg><span>Pause all</span></button></div>
+</div></header>
+<main>
+<div class="heading"><div><div class="eyebrow" id="connection">Connecting</div><h1>Live comments</h1></div>
+<select id="streams" aria-label="Filter by stream"><option value="">All streams</option></select></div>
+<div id="health" role="status"></div>
+<div class="columns">
+<section class="feed"><div class="tools"><label class="search"><svg><use href="#find"/></svg>
+<input type="search" placeholder="Search comments or buyers" id="query" aria-label="Search comments or buyers" maxlength="200"></label>
+<span>Newest first ↓</span></div>
+<div class="floating"><button class="primary" id="fresh" hidden></button></div>
+<div id="cards"></div><button id="more" hidden>Load older comments</button>
+</section>
+<aside><section class="panel"><h2><svg><use href="#tray"/></svg>Action queue <span id="queued"></span></h2>
+<div id="jobs" aria-live="polite"></div></section>
+<section class="panel"><h2>Recent activity</h2><div id="history"></div></section>
+<div class="foot"><span>Local workspace</span><button id="export">Export CSV ↓</button></div>
+</aside>
+</div></main></div>
+<dialog id="drawer"><div class="dialogHead"><h2 id="title"></h2><button aria-label="Close" id="close"><svg><use href="#cross"/></svg></button></div><div id="content"></div></dialog>
+<div role="status" id="notice" hidden></div>
+<section id="toast" aria-live="polite" hidden></section>
+</body></html>

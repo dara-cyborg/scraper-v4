@@ -1,0 +1,286 @@
+{
+  "profile_id": "fb-video-2026-12-a",
+  "ui_locale_required": "en",
+  "stream_url_patterns": [
+    "^https://www\\.facebook\\.com/[^/]+/videos/(\\d+)"
+  ],
+  "comment": {
+    "node": [
+      {
+        "css": "div[role=\"article\"][aria-label^=\"Comment by \"]"
+      },
+      {
+        "css": "a[href*=\"comment_id=\"]",
+        "closest": "div[role=\"article\"]",
+        "note": "locale-independent fallback"
+      }
+    ],
+    "reply_node": [
+      {
+        "css": "div[role=\"article\"][aria-label^=\"Reply by \"]",
+        "status": "UNVERIFIED"
+      }
+    ],
+    "wrapper": [
+      {
+        "closest": "[data-virtualized]"
+      }
+    ],
+    "author_link": [
+      {
+        "css": "a[role=\"link\"][aria-hidden=\"false\"][href]:not([aria-label]):not([aria-describedby])",
+        "pick": "first"
+      }
+    ],
+    "author_name": [
+      {
+        "from": "author_link",
+        "css": "span[dir=\"auto\"]",
+        "pick": "first",
+        "extract": "text"
+      },
+      {
+        "attr": "aria-label",
+        "regex": "^Comment by (.+?) \\d+ \\S+ ago$",
+        "group": 1,
+        "note": "last-resort fallback"
+      }
+    ],
+    "author_key": [
+      {
+        "from": "author_link",
+        "attr": "href",
+        "extract": "profile_key"
+      }
+    ],
+    "text": [
+      {
+        "css": "span[dir=\"auto\"][lang] div[dir=\"auto\"]",
+        "pick": "first",
+        "extract": "text"
+      },
+      {
+        "css": "span[dir=\"auto\"][lang]",
+        "pick": "first",
+        "extract": "text"
+      }
+    ],
+    "text_lang": [
+      {
+        "css": "span[dir=\"auto\"][lang]",
+        "pick": "first",
+        "attr": "lang"
+      }
+    ],
+    "permalink_link": [
+      {
+        "css": "a[role=\"link\"][aria-describedby][href*=\"comment_id=\"]",
+        "pick": "first"
+      }
+    ],
+    "external_comment_id": [
+      {
+        "from": "permalink_link",
+        "attr": "href",
+        "query_param": "comment_id",
+        "validate": "^\\d+$"
+      },
+      {
+        "css": "a[href*=\"comment_id=\"]",
+        "pick": "first",
+        "attr": "href",
+        "query_param": "comment_id",
+        "base64_regex": "^comment:\\d+_(\\d+)$",
+        "group": 1,
+        "validate": "^\\d+$"
+      }
+    ],
+    "post_id": [
+      {
+        "from": "permalink_link",
+        "attr": "href",
+        "path_regex": "/videos/(\\d+)",
+        "group": 1
+      },
+      {
+        "css": "a[href*=\"comment_id=\"]",
+        "pick": "first",
+        "attr": "href",
+        "query_param": "comment_id",
+        "base64_regex": "^comment:(\\d+)_\\d+$",
+        "group": 1
+      }
+    ],
+    "posted_at_raw": [
+      {
+        "describedby_of": "permalink_link",
+        "extract": "text",
+        "optional": true
+      }
+    ],
+    "video_offset": [
+      {
+        "css": "div[role=\"button\"]",
+        "text_regex": "^\\d{1,2}(:\\d{2}){1,2}$",
+        "pick": "first",
+        "extract": "text",
+        "transform": "hms_to_seconds",
+        "optional": true
+      }
+    ]
+  },
+  "dm": {
+    "dm_state": {
+      "available": [
+        {
+          "scope": "node",
+          "css": "li[role=\"presentation\"] div[role=\"button\"]",
+          "text_equals": {
+            "en": "Send message"
+          },
+          "pick": "one"
+        },
+        {
+          "scope": "node",
+          "css": "div[role=\"button\"]",
+          "text_equals": {
+            "en": "Send message"
+          },
+          "pick": "one",
+          "note": "fallback for the compact sidebar layout"
+        }
+      ],
+      "replied": [
+        {
+          "scope": "node",
+          "css": "li[role=\"presentation\"] div[role=\"button\"]",
+          "text_equals": {
+            "en": "See response"
+          },
+          "pick": "one"
+        },
+        {
+          "scope": "node",
+          "css": "div[role=\"button\"]",
+          "text_equals": {
+            "en": "See response"
+          },
+          "pick": "one"
+        }
+      ],
+      "none": "neither found (the Page's own comment, window expired, etc.)",
+      "status": "TEXT_CONFIRMED_BY_VIDEO_DOM_UNVERIFIED_FOR_COMPACT_LAYOUT"
+    },
+    "dialog": {
+      "css": "div[role=\"dialog\"]",
+      "contains_text": {
+        "en": "Send a private reply"
+      },
+      "pick": "one",
+      "status": "PENDING_DOM_CAPTURE",
+      "note": "contains_text only matches once loaded; the skeleton has no text"
+    },
+    "dialog_ready": {
+      "all": [
+        "dialog_title",
+        "dialog_preview",
+        "composer"
+      ],
+      "timeout_sec": 8,
+      "settle_ms": 300,
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "dialog_title": {
+      "scope": "dialog",
+      "text_regex": {
+        "en": "^Message (.+)$"
+      },
+      "group": 1,
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "dialog_preview": {
+      "scope": "dialog",
+      "note": "comment preview block: name, text, 'a few seconds ago'",
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "composer": {
+      "scope": "dialog",
+      "note": "box with placeholder starting 'Send a message as'",
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "dialog_send": {
+      "scope": "dialog",
+      "css": "div[role=\"button\"]",
+      "text_equals": {
+        "en": "Send message"
+      },
+      "pick": "one",
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "sending_state": {
+      "scope": "dialog",
+      "text_regex": {
+        "en": "^Sending"
+      },
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "dialog_close": {
+      "scope": "dialog",
+      "attr": "aria-label",
+      "equals": {
+        "en": "Close"
+      },
+      "use": "abort_only",
+      "status": "PENDING_DOM_CAPTURE"
+    },
+    "success_signal": {
+      "all": [
+        "dialog_gone",
+        "dm_state == replied"
+      ],
+      "timeout_sec": 15,
+      "status": "FLOW_CONFIRMED_BY_VIDEO"
+    },
+    "error_signal": {
+      "status": "PENDING_PHASE0"
+    },
+    "blocked_dialog": {
+      "status": "PENDING_PHASE0"
+    },
+    "never_click": {
+      "texts": {
+        "en": [
+          "Hide",
+          "Reply",
+          "Like",
+          "Follow back",
+          "Go back to comment",
+          "See response"
+        ]
+      },
+      "labels": {
+        "en": [
+          "Delete, hide or report this",
+          "Downvote comment",
+          "React"
+        ]
+      }
+    },
+    "click_allowlist": [
+      "dm_state.available (inside the target article)",
+      "dialog_send (inside the dialog)",
+      "dialog_close (abort / cleanup only)"
+    ]
+  },
+  "self_test": {
+    "min_comment_nodes": 1,
+    "require_fields": [
+      "author_name",
+      "author_key",
+      "text|has_attachment",
+      "external_comment_id",
+      "post_id"
+    ],
+    "dm_state": "available|replied|none"
+  }
+}
